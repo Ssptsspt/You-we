@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gupta Fruits & Vegetables</title>
+  <!-- Tailwind CSS CDN for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* Custom color variables for a consistent theme */
+    :root {
+      --primary-color: #2E8B57;
+      --cta-color: #FFCC33;
+      --alert-color: #E94B3C;
+    }
+
+    /* Set the default font for the body */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    /* Blurry background effect using a pseudo-element */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        /* 🥦 Market Background Image */
+        background-image: url('https://images.unsplash.com/photo-1542838128-4f8102372f4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        /* Blur and grey tint to improve readability */
+        filter: blur(6px) brightness(0.8);
+        opacity: 0.9;
+
+        /* Grey tint box effect */
+        background-color: rgba(128, 128, 128, 0.5);
+        background-blend-mode: overlay;
+
+        z-index: -1;
+    }
+
+    /* Card styling with translucent background and shadow */
+    .card {
+        background-color: rgba(255, 255, 255, 0.95); /* White card */
+        color: #1a1a1a;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Dark mode styling for cards */
+    .dark .card {
+        background-color: rgba(30, 30, 30, 0.95); /* Dark card in dark mode */
+        color: #f5f5f5;
+    }
+
+    /* Styles for card headings and paragraphs */
+    .card h3 {
+      font-weight: 600;
+      color: #222;
+    }
+    .dark .card h3 {
+      color: #f5f5f5;
+    }
+    .card p {
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    /* Common button styles */
+    .btn { @apply px-6 py-3 rounded-full font-bold transition duration-300 transform hover:scale-105; }
+    .btn-cta {
+      background-color: var(--primary-color);
+      color: white;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    .btn-cta:hover {
+      background-color: #256d47;
+    }
+
+    /* Fixed floating WhatsApp button */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      font-size: 28px;
+      padding: 16px;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 50;
+    }
+
+    /* Sticky mobile navigation bar */
+    .sticky-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 50;
+    }
+    .sticky-nav button { flex: 1; text-align: center; font-size: 14px; }
+  </style>
+</head>
+<body class="bg-transparent text-gray-800 dark:text-gray-200 transition-colors duration-300 relative">
+
+  <!-- Main Navbar at the top of the page -->
+  <header class="bg-white/80 backdrop-blur-md shadow-sm dark:bg-gray-800/80 sticky top-0 z-50">
+    <nav class="container mx-auto p-4 flex items-center justify-between">
+      <!-- Logo and Site Name -->
+      <span class="text-2xl font-bold text-primary-color">Gupta Fruits & Vegetables</span>
+      <!-- Cart and Admin buttons -->
+      <div class="flex items-center space-x-4">
+        <button id="cartIcon" class="relative text-2xl p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full" onclick="showPage('cart-page')">
+          <i class="fa-solid fa-cart-shopping text-primary-color"></i>
+          <span id="cartCount" class="absolute top-0 right-0 px-2 py-1 text-xs font-bold text-white bg-alert-color rounded-full">0</span>
+        </button>
+        <button id="adminLogin" class="text-xl p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" onclick="showPage('admin-login')">
+          <i class="fa-solid fa-play text-primary-color"></i>
+        </button>
+        <button id="darkModeToggle" class="text-xl p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" onclick="toggleDarkMode()">
+          <i class="fa-solid fa-moon text-primary-color dark:text-gray-300"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- Back Button (fixed to the top-left of the viewport) -->
+  <button onclick="history.back()" 
+          class="fixed top-4 left-4 bg-primary-color text-white px-4 py-2 rounded-full shadow-md z-50">
+    <i class="fa-solid fa-arrow-left mr-2"></i> Back
+  </button>
+
+  <!-- Main content area -->
+  <main class="container mx-auto p-4">
+
+    <!-- Homepage content section -->
+    <div id="homepage" class="page">
+      <!-- Hero Section -->
+      <section class="relative h-72 rounded-3xl overflow-hidden shadow-lg mb-8">
+        <img src="https://images.unsplash.com/photo-1579613832135-ad6987e74281?q=80&w=1968&auto=format&fit=crop" alt="Fresh fruits and vegetables" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center p-4">
+          <h1 class="text-3xl md:text-5xl text-white font-bold mb-4">Welcome to Gupta Fruits & Vegetables</h1>
+          <p class="text-lg md:text-xl text-white mb-6">Farm-fresh goodness delivered to your doorstep.</p>
+          <button class="btn btn-cta" onclick="showPage('product-list')">Shop Now</button>
+        </div>
+      </section>
+
+      <!-- Categories section -->
+      <section class="mb-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <button class="card p-4 text-center rounded-2xl hover:scale-105" onclick="filterProducts('Fruits')">
+            <i class="fa-solid fa-apple-whole text-4xl text-primary-color mb-2"></i>
+            <h3 class="font-semibold text-lg">Fruits</h3>
+          </button>
+          <button class="card p-4 text-center rounded-2xl hover:scale-105" onclick="filterProducts('Vegetables')">
+            <i class="fa-solid fa-carrot text-4xl text-primary-color mb-2"></i>
+            <h3 class="font-semibold text-lg">Vegetables</h3>
+          </button>
+          <button class="card p-4 text-center rounded-2xl hover:scale-105" onclick="filterProducts('Seasonal')">
+            <i class="fa-solid fa-leaf text-4xl text-primary-color mb-2"></i>
+            <h3 class="font-semibold text-lg">Seasonal</h3>
+          </button>
+          <button class="card p-4 text-center rounded-2xl hover:scale-105" onclick="showPage('bulk-orders-page')">
+            <i class="fa-solid fa-boxes-stacked text-4xl text-primary-color mb-2"></i>
+            <h3 class="font-semibold text-lg">Bulk Orders</h3>
+          </button>
+        </div>
+      </section>
+
+      <!-- Popular Products Grid -->
+      <h2 class="text-2xl font-bold mb-4 text-primary-color">Popular Products</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Single product card template -->
+        <div class="card p-4">
+          <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400&h=300&fit=crop"
+               alt="Fresh Apples" class="w-full h-40 object-cover rounded">
+          <h3 class="mt-4 text-lg font-bold">Fresh Apples</h3>
+          <p class="text-primary-color">₹120 / kg</p>
+          <button class="btn bg-cta-color text-gray-800 w-full mt-2">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Shop With Us section -->
+    <section class="container mx-auto my-12 px-4">
+      <h2 class="text-3xl font-bold text-primary-color mb-6 text-center">Why Shop With Us?</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card p-6 rounded-xl shadow">
+          <i class="fa-solid fa-leaf text-4xl text-primary-color mb-4"></i>
+          <h3 class="font-bold text-xl">Farm Fresh</h3>
+          <p>Direct from farms, guaranteed freshness.</p>
+        </div>
+        <div class="card p-6 rounded-xl shadow">
+          <i class="fa-solid fa-truck-fast text-4xl text-primary-color mb-4"></i>
+          <h3 class="font-bold text-xl">Fast Delivery</h3>
+          <p>Get your groceries delivered within 1 hour.</p>
+        </div>
+        <div class="card p-6 rounded-xl shadow">
+          <i class="fa-solid fa-tags text-4xl text-primary-color mb-4"></i>
+          <h3 class="font-bold text-xl">Best Prices</h3>
+          <p>Competitive rates with daily offers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials section -->
+    <section class="bg-primary-color text-white py-12">
+      <div class="container mx-auto text-center px-4">
+        <h2 class="text-3xl font-bold mb-6">What Our Customers Say</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-6 rounded-xl bg-white/10">
+            <p>"Always fresh fruits! Delivery is super fast."</p>
+            <h4 class="mt-4 font-bold">— Neha, Local Resident</h4>
+          </div>
+          <div class="card p-6 rounded-xl bg-white/10">
+            <p>"Affordable and reliable. My go-to veggie store."</p>
+            <h4 class="mt-4 font-bold">— Rajesh, Hotel Owner</h4>
+          </div>
+          <div class="card p-6 rounded-xl bg-white/10">
+            <p>"Love the seasonal offers. Highly recommend!"</p>
+            <h4 class="mt-4 font-bold">— Priya, Homemaker</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter signup section -->
+    <section class="container mx-auto py-12 text-center px-4">
+      <h2 class="text-2xl font-bold text-primary-color mb-4">Stay Updated with Offers</h2>
+      <form class="flex justify-center">
+        <input type="email" placeholder="Enter your email"
+          class="w-2/3 md:w-1/3 p-3 rounded-l-lg border dark:bg-gray-700">
+        <button class="bg-cta-color text-gray-800 px-6 rounded-r-lg font-bold">Subscribe</button>
+      </form>
+    </section>
+
+    <!-- Support Page (initially hidden) -->
+    <div id="support-page" class="page hidden text-center py-12">
+      <div class="max-w-md mx-auto card p-8 rounded-3xl shadow-xl">
+        <h2 class="text-3xl font-bold text-primary-color mb-4">Get In Touch</h2>
+        <p class="mb-6 text-gray-500">Our team is ready to help you with any questions or concerns.</p>
+        <div class="flex flex-col space-y-4">
+          <a href="https://wa.me/919136892342" target="_blank" class="btn bg-green-500 text-white flex items-center justify-center space-x-2 shadow-md">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp Us</span>
+          </a>
+          <a href="tel:+919136892342" class="btn bg-blue-500 text-white flex items-center justify-center space-x-2 shadow-md">
+            <i class="fa-solid fa-phone"></i>
+            <span>Call Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Add Product with Image Upload (initially hidden) -->
+    <div id="admin-login" class="page hidden container mx-auto p-8">
+      <h2 class="text-2xl font-bold text-primary-color mb-6">Admin - Add Product</h2>
+      <form class="space-y-4">
+        <input type="text" placeholder="Product Name" class="w-full p-3 rounded-lg border">
+        <input type="number" placeholder="Price (₹)" class="w-full p-3 rounded-lg border">
+        <input type="file" accept="image/*" class="w-full p-3 rounded-lg border">
+        <textarea placeholder="Description" class="w-full p-3 rounded-lg border"></textarea>
+        <button type="submit" class="btn bg-cta-color text-gray-800 w-full shadow-md">Add Product</button>
+      </form>
+    </div>
+
+    <!-- Placeholder pages for navigation buttons -->
+    <div id="product-list" class="page hidden"></div>
+    <div id="cart-page" class="page hidden"></div>
+    <div id="bulk-orders-page" class="page hidden"></div>
+
+  </main>
+
+  <!-- Floating WhatsApp button (fixed to bottom right) -->
+  <a href="https://wa.me/919136892342" target="_blank"
+     class="fixed bottom-20 right-4 bg-green-500 text-white p-4 rounded-full shadow-lg z-50">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </a>
+
+  <!-- Sticky Mobile Navigation Bar (fixed to the bottom of the viewport) -->
+  <div class="fixed bottom-0 left-0 w-full bg-white border-t md:hidden flex justify-around py-2 z-50">
+    <button onclick="showPage('homepage')" class="flex flex-col items-center text-sm">
+      <i class="fa-solid fa-home text-lg"></i> Home
+    </button>
+    <button onclick="showPage('product-list')" class="flex flex-col items-center text-sm">
+      <i class="fa-solid fa-store text-lg"></i> Shop
+    </button>
+    <button onclick="showPage('cart-page')" class="flex flex-col items-center text-sm">
+      <i class="fa-solid fa-cart-shopping text-lg"></i> Cart
+    </button>
+    <button onclick="showPage('support-page')" class="flex flex-col items-center text-sm">
+      <i class="fa-solid fa-headset text-lg"></i> Support
+    </button>
+  </div>
+
+  <!-- Footer section with links and QR code -->
+  <footer class="bg-gray-900 text-gray-200 py-12 mt-12">
+    <div class="container mx-auto grid md:grid-cols-4 gap-6 px-4">
+      <div>
+        <h3 class="font-bold text-lg mb-4">Gupta Fruits & Vegetables</h3>
+        <p>123 Market Road, Near Main Square<br>City, State 400001</p>
+        <p>Email: support@guptafruits.com</p>
+        <p>Phone: +91 91368 92342</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:underline">Shop</a></li>
+          <li><a href="#" class="hover:underline">Bulk Orders</a></li>
+          <li><a href="#" class="hover:underline">Support</a></li>
+          <li><a href="#" class="hover:underline">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#"><i class="fab fa-facebook-f text-2xl"></i></a>
+          <a href="#"><i class="fab fa-twitter text-2xl"></i></a>
+          <a href="#"><i class="fab fa-instagram text-2xl"></i></a>
+          <a href="#"><i class="fab fa-youtube text-2xl"></i></a>
+        </div>
+      </div>
+      <div class="text-center">
+        <h3 class="font-bold text-lg mb-4">Scan & Shop</h3>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://guptafruits.com&size=150x150"
+             alt="QR Code" class="mx-auto">
+      </div>
+    </div>
+    <div class="text-center mt-6 text-sm text-gray-500">
+      © 2025 Gupta Fruits & Vegetables. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- JavaScript to handle page views and dark mode -->
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+      document.getElementById(pageId).classList.remove("hidden");
+    }
+    function filterProducts(category) {
+      // Logic for filtering products will be added here
+      console.log("Filtering products by:", category);
+    }
+    function toggleDarkMode() {
+      const html = document.querySelector('html');
+      html.classList.toggle('dark');
+    }
+  </script>
+</body>
+</html>
+
+  
